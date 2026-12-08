@@ -4,6 +4,15 @@ export default StyleSheet.create({
   root: {
     flex: 1,
   },
+  offlineContainer: {
+    backgroundColor: 'azure',
+    padding: 12,
+  },
+  offlineMessage: {
+    color: 'darkslategray',
+    fontSize: 16,
+    textAlign: 'center',
+  },
   container: {
     flex: 1,
     flexDirection: 'column',
