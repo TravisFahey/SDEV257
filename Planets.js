@@ -5,7 +5,7 @@ const imageSource = {
   uri: 'https://lumiere-a.akamaihd.net/v1/images/tatooine-main_9542b896.jpeg?region=165%2C0%2C949%2C534',
 };
 
-export default function Planets() {
+export default function Planets({ navigation }) {
   const [planets, setPlanets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -44,11 +44,12 @@ export default function Planets() {
       title="Planets"
       imageSource={imageSource}
       imageLabel="Tatooine's desert landscape"
-      introduction="Explore worlds from across the Star Wars galaxy, provided by SWAPI."
+      introduction="Explore worlds from across the Star Wars galaxy, provided by SWAPI. Swipe left on a planet or tap it to view details."
       items={planets}
       loading={loading}
       error={error}
       onRetry={() => setAttempt(attempt + 1)}
+      onSelect={(planet) => navigation.navigate('PlanetDetails', { uid: planet.uid, name: planet.name })}
     />
   );
 }

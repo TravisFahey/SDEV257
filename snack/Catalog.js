@@ -8,12 +8,16 @@ import Swipeable from './Swipeable';
 import LazyImage from './LazyImage';
 import styles from './styles';
 
-export default function Catalog({ title, introduction, imageSource, imageLabel, items, loading, error, onRetry }) {
+export default function Catalog({ title, introduction, imageSource, imageLabel, items, loading, error, onRetry, onSelect }) {
   const [selectedItem, setSelectedItem] = useState(null);
 
   function onSwipe(item) {
     return () => {
-      setSelectedItem(item);
+      if (onSelect) {
+        onSelect(item);
+      } else {
+        setSelectedItem(item);
+      }
     };
   }
 
@@ -46,7 +50,12 @@ export default function Catalog({ title, introduction, imageSource, imageLabel, 
           ) : <Text style={styles.description}>No items found.</Text>
         )}
         {items.map((item) => (
-          <Swipeable key={item.uid} onSwipe={onSwipe(item)}>
+          <Swipeable
+            key={item.uid}
+            onSwipe={onSwipe(item)}
+            onPress={onSelect ? () => onSelect(item) : undefined}
+            accessibilityLabel={onSelect ? `View details for ${item.name}` : undefined}
+          >
             <Animated.View entering={SlideInLeft} style={styles.card}>
               <Text style={styles.cardTitle} accessibilityRole="header">{item.name}</Text>
               {item.facts && <View style={styles.facts}>

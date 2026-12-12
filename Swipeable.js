@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { View, ScrollView, TouchableOpacity } from 'react-native';
 import styles from './styles';
 
-export default function Swipeable({ onSwipe, children }) {
+export default function Swipeable({ onSwipe, onPress, accessibilityLabel, children }) {
   const [width, setWidth] = useState(200);
   const scroll = useRef(null);
   const swiped = useRef(false);
@@ -32,7 +32,12 @@ export default function Swipeable({ onSwipe, children }) {
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
     >
       <ScrollView ref={scroll} {...scrollProps}>
-        <TouchableOpacity>
+        <TouchableOpacity
+          onPress={onPress}
+          accessibilityRole={onPress ? 'button' : undefined}
+          accessibilityLabel={accessibilityLabel}
+          accessibilityHint={onPress ? 'Tap or swipe left to open the detail page' : undefined}
+        >
           <View style={{ width }}>{children}</View>
         </TouchableOpacity>
         <View style={{ width }} />

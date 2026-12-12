@@ -139,4 +139,15 @@ export default StyleSheet.create({
     lineHeight: 24,
     color: '#35424B',
   },
+  detailRow: {
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#D7DFE5',
+  },
+  detailLabel: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: 'darkslategray',
+    marginBottom: 4,
+  },
 });
