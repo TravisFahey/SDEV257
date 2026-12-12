@@ -10,6 +10,10 @@ import styles from './styles';
 
 export default function Catalog({ title, introduction, imageSource, imageLabel, items, loading, error, onRetry, onSelect }) {
   const [selectedItem, setSelectedItem] = useState(null);
+  const [searchText, setSearchText] = useState('');
+  const filteredItems = items.filter((item) =>
+    item.name.toLowerCase().includes(searchText.trim().toLowerCase())
+  );
 
   function onSwipe(item) {
     return () => {
@@ -33,14 +37,14 @@ export default function Catalog({ title, introduction, imageSource, imageLabel, 
         resizeMode="contain"
         accessibilityLabel={imageLabel}
       />
-      <Search />
+      <Search value={searchText} onChangeText={setSearchText} />
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.content}
       >
         <Text style={styles.heading} accessibilityRole="header">{title}</Text>
         <Text style={styles.introduction}>{introduction}</Text>
-        {items.length === 0 && (
+        {filteredItems.length === 0 && (
           loading ? <ActivityIndicator accessibilityLabel={`Loading ${title.toLowerCase()}`} /> :
           error ? (
             <View>
@@ -49,7 +53,7 @@ export default function Catalog({ title, introduction, imageSource, imageLabel, 
             </View>
           ) : <Text style={styles.description}>No items found.</Text>
         )}
-        {items.map((item) => (
+        {filteredItems.map((item) => (
           <Swipeable
             key={item.uid}
             onSwipe={onSwipe(item)}
